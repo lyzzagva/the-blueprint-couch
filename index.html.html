@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TheBlueprintCouch · Biweekly Report</title>
+    <style>
+        /* ── RESET & BASE ── */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #0a0a12;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+        }
+
+        .deck {
+            background: rgba(16, 16, 30, 0.94);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 40px;
+            padding: 44px 48px 36px;
+            max-width: 880px;
+            width: 100%;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(212, 175, 55, 0.08);
+            transition: all 0.2s;
+            color: #f0f2f8;
+            position: relative;
+        }
+
+        /* ── HEADER ROW ── */
+        .deck-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 0.3px;
+            color: #d4af37;
+            background: rgba(212, 175, 55, 0.08);
+            padding: 4px 18px 4px 8px;
+            border-radius: 40px;
+            border: 1px solid rgba(212, 175, 55, 0.12);
+        }
+
+        .brand-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .brand-icon svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .brand-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            line-height: 1.15;
+        }
+
+        .brand-logo .line1 {
+            font-size: 0.55rem;
+            font-weight: 400;
+            color: #8892b0;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+        }
+
+        .brand-logo .line2 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #d4af37;
+            letter-spacing: 0.8px;
+        }
+
+        .brand-logo .line3 {
+            font-size: 0.5rem;
+            font-weight: 400;
+            color: #8892b0;
+            letter-spacing: 0.5px;
+        }
+
+        .slide-counter {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #8892b0;
+            letter-spacing: 1px;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 6px 16px;
+            border-radius: 40px;
+        }
+
+        /* ── SLIDES ── */
+        .slide {
+            display: none;
+            animation: fadeUp 0.35s ease;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(12px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ── TYPOGRAPHY ── */
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            letter-spacing: -0.3px;
+            background: linear-gradient(135deg, #ffffff 60%, #d4af37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subhead {
+            font-size: 1rem;
+            color: #a8b2d1;
+            margin-bottom: 24px;
+            border-left: 3px solid #d4af37;
+            padding-left: 16px;
+            font-weight: 400;
+        }
+
+        .subhead strong {
+            color: #d4af37;
+            -webkit-text-fill-color: #d4af37;
+        }
+
+        /* ── TABLES ── */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            margin: 16px 0 10px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .data-table th {
+            text-align: left;
+            padding: 14px 16px;
+            background: rgba(212, 175, 55, 0.08);
+            color: #d4af37;
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .data-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            color: #e6e9f4;
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .data-table .highlight {
+            color: #d4af37;
+            font-weight: 600;
+        }
+
+        .data-table .change-pos {
+            color: #4cd964;
+            font-weight: 600;
+        }
+
+        .data-table .change-neg {
+            color: #ff6b6b;
+            font-weight: 600;
+        }
+
+        .data-table .change-flat {
+            color: #a8b2d1;
+        }
+
+        /* ── BULLET LISTS ── */
+        .bullet-list {
+            list-style: none;
+            padding: 0;
+            margin: 16px 0 10px;
+        }
+
+        .bullet-list li {
+            padding: 10px 0 10px 28px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            position: relative;
+            line-height: 1.5;
+            color: #d6def0;
+        }
+
+        .bullet-list li::before {
+            content: "▹";
+            position: absolute;
+            left: 4px;
+            color: #d4af37;
+            font-weight: 700;
+        }
+
+        .bullet-list li:last-child {
+            border-bottom: none;
+        }
+
+        .bullet-list li strong {
+            color: #d4af37;
+        }
+
+        /* ── SPECIAL BLOCKS ── */
+        .highlight-box {
+            background: rgba(212, 175, 55, 0.06);
+            border-left: 4px solid #d4af37;
+            padding: 16px 20px;
+            border-radius: 0 12px 12px 0;
+            margin: 16px 0 10px;
+            font-size: 0.95rem;
+            color: #d6def0;
+        }
+
+        .highlight-box strong {
+            color: #d4af37;
+        }
+
+        .caption-template {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 18px 22px;
+            border-radius: 16px;
+            font-family: 'SF Mono', 'Menlo', monospace;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: #c8d0e8;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            margin: 14px 0 6px;
+        }
+
+        .caption-template span {
+            color: #d4af37;
+        }
+
+        /* ── FRONT PAGE LOGO ── */
+        .front-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .front-logo .logo-icon {
+            margin-bottom: 8px;
+        }
+
+        .front-logo .logo-icon svg {
+            width: 72px;
+            height: 72px;
+            filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.15));
+        }
+
+        .front-logo .line1 {
+            font-size: 0.9rem;
+            font-weight: 300;
+            color: #8892b0;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+        }
+
+        .front-logo .line2 {
+            font-size: 3.4rem;
+            font-weight: 800;
+            color: #d4af37;
+            letter-spacing: 3px;
+            line-height: 1.05;
+            text-shadow: 0 0 50px rgba(212, 175, 55, 0.12);
+        }
+
+        .front-logo .line3 {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #a8b2d1;
+            letter-spacing: 4px;
+            margin-top: 2px;
+        }
+
+        .front-divider {
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+            margin: 14px auto 18px;
+            border-radius: 4px;
+        }
+
+        /* ── THANK YOU SLIDE ── */
+        .thankyou-icon {
+            font-size: 72px;
+            display: block;
+            margin-bottom: 16px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .thankyou-sub {
+            font-size: 1.1rem;
+            color: #a8b2d1;
+            line-height: 1.8;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .thankyou-sub strong {
+            color: #d4af37;
+            -webkit-text-fill-color: #d4af37;
+        }
+
+        .thankyou-divider {
+            width: 40px;
+            height: 2px;
+            background: #d4af37;
+            margin: 16px auto;
+            border-radius: 4px;
+            opacity: 0.4;
+        }
+
+        /* ── NAVIGATION ── */
+        .nav-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .dots {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            cursor: pointer;
+            transition: 0.2s;
+            border: none;
+        }
+
+        .dot.active {
+            background: #d4af37;
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+        }
+
+        .dot:hover {
+            background: rgba(212, 175, 55, 0.5);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-nav {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #e6e9f4;
+            padding: 10px 28px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-nav:hover {
+            background: rgba(212, 175, 55, 0.12);
+            border-color: #d4af37;
+            color: #d4af37;
+            transform: scale(1.02);
+        }
+
+        .btn-nav:disabled {
+            opacity: 0.25;
+            pointer-events: none;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 640px) {
+            .deck { padding: 28px 18px 24px; }
+            h1 { font-size: 1.5rem; }
+            .data-table { font-size: 0.8rem; }
+            .data-table th, .data-table td { padding: 10px 10px; }
+            .nav-row { flex-direction: column; align-items: stretch; }
+            .nav-buttons { justify-content: center; }
+            .dots { justify-content: center; }
+            .btn-nav { padding: 10px 18px; font-size: 0.8rem; }
+            .caption-template { font-size: 0.75rem; padding: 14px; }
+            .front-logo .line2 { font-size: 2.2rem; }
+            .front-logo .line1 { font-size: 0.75rem; letter-spacing: 4px; }
+            .front-logo .line3 { font-size: 0.8rem; letter-spacing: 3px; }
+            .front-logo .logo-icon svg { width: 56px; height: 56px; }
+            .brand-logo .line2 { font-size: 0.9rem; }
+            .brand-logo .line1 { font-size: 0.45rem; }
+            .brand-logo .line3 { font-size: 0.4rem; }
+            .brand-icon svg { width: 26px; height: 26px; }
+            .thankyou-icon { font-size: 48px; }
+        }
+
+        @media (max-width: 480px) {
+            .deck-header { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="deck" id="app">
+
+    <!-- ─── HEADER ─── -->
+    <div class="deck-header">
+        <span class="brand">
+            <span class="brand-icon">
+                <!-- Couch Icon SVG -->
+                <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Couch back -->
+                    <rect x="10" y="20" width="80" height="20" rx="4" fill="#d4af37" opacity="0.3"/>
+                    <!-- Couch seat -->
+                    <rect x="8" y="36" width="84" height="20" rx="4" fill="#d4af37" opacity="0.5"/>
+                    <!-- Cushion lines -->
+                    <line x1="34" y1="36" x2="34" y2="56" stroke="#d4af37" stroke-width="1.5" opacity="0.4"/>
+                    <line x1="50" y1="36" x2="50" y2="56" stroke="#d4af37" stroke-width="1.5" opacity="0.4"/>
+                    <line x1="66" y1="36" x2="66" y2="56" stroke="#d4af37" stroke-width="1.5" opacity="0.4"/>
+                    <!-- Armrests -->
+                    <rect x="4" y="28" width="10" height="24" rx="4" fill="#d4af37" opacity="0.4"/>
+                    <rect x="86" y="28" width="10" height="24" rx="4" fill="#d4af37" opacity="0.4"/>
+                    <!-- Legs -->
+                    <rect x="14" y="56" width="6" height="14" rx="2" fill="#d4af37" opacity="0.25"/>
+                    <rect x="40" y="56" width="6" height="14" rx="2" fill="#d4af37" opacity="0.25"/>
+                    <rect x="54" y="56" width="6" height="14" rx="2" fill="#d4af37" opacity="0.25"/>
+                    <rect x="80" y="56" width="6" height="14" rx="2" fill="#d4af37" opacity="0.25"/>
+                    <!-- Throw pillow accent -->
+                    <circle cx="22" cy="30" r="8" fill="#d4af37" opacity="0.2"/>
+                    <circle cx="78" cy="30" r="8" fill="#d4af37" opacity="0.2"/>
+                    <!-- Small decorative dot -->
+                    <circle cx="22" cy="30" r="3" fill="#d4af37" opacity="0.3"/>
+                    <circle cx="78" cy="30" r="3" fill="#d4af37" opacity="0.3"/>
+                </svg>
+            </span>
+            <span class="brand-logo">
+                <span class="line1">The</span>
+                <span class="line2">Blueprint Couch</span>
+                <span class="line3">with Dr. Shae</span>
+            </span>
+        </span>
+        <span class="slide-counter" id="slideCounter">1 / 10</span>
+    </div>
+
+    <!-- ─── SLIDES ─── -->
+
+    <!-- SLIDE 1: TITLE -->
+    <div class="slide active" data-index="0">
+        <div class="front-logo">
+            <span class="logo-icon">
+                <!-- Couch Icon SVG (larger for front page) -->
+                <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Couch back -->
+                    <rect x="10" y="20" width="80" height="20" rx="4" fill="#d4af37" opacity="0.3"/>
+                    <!-- Couch seat -->
+                    <rect x="8" y="36" width="84" height="20" rx="4" fill="#d4af37" opacity="0.5"/>
+                    <!-- Cushion lines -->
+                    <line x1="34" y1="36" x2="34" y2="56" stroke="#d4af37" stroke-width="1.5" opacity="0.4"/>
+                    <line x1="50" y1="36" x2="50" y2="56" stroke="#d4af37" stroke-width="1.5" opacity="0.4"/>
+                    <line x1="66" y1="36" x2="66" y2="56" stroke="#d4af37" stroke-width="1.5" opacity="0.4"/>
+                    <!-- Armrests -->
+                    <rect x="4" y="28" width="10" height="24" rx="4" fill="#d4af37" opacity="0.4"/>
+                    <rect x="86" y="28" width="10" height="24" rx="4" fill="#d4af37" opacity="0.4"/>
+                    <!-- Legs -->
+                    <rect x="14" y="56" width="6" height="14" rx="2" fill="#d4af37" opacity="0.25"/>
+                    <rect x="40" y="56" width="6" height="14" rx="2" fill="#d4af37" opacity="0.25"/>
+                    <rect x="54" y="56" width="6" height="14" rx="2" fill="#d4af37" opacity="0.25"/>
+                    <rect x="80" y="56" width="6" height="14" rx="2" fill="#d4af37" opacity="0.25"/>
+                    <!-- Throw pillow accent -->
+                    <circle cx="22" cy="30" r="8" fill="#d4af37" opacity="0.2"/>
+                    <circle cx="78" cy="30" r="8" fill="#d4af37" opacity="0.2"/>
+                    <circle cx="22" cy="30" r="3" fill="#d4af37" opacity="0.3"/>
+                    <circle cx="78" cy="30" r="3" fill="#d4af37" opacity="0.3"/>
+                </svg>
+            </span>
+            <span class="line1">The</span>
+            <span class="line2">Blueprint Couch</span>
+            <span class="line3">with Dr. Shae</span>
+        </div>
+        <div class="front-divider"></div>
+        <h1 style="text-align:center; font-size:2.2rem;">Social Media Analysis &amp; Growth Recommendations</h1>
+        <div class="subhead" style="text-align:center; border-left:none; padding-left:0; font-size:1.1rem; margin-top:8px;">
+            Period: July 29 – August 12, 2026
+        </div>
+        <div style="margin-top:32px; opacity:0.4; font-size:0.85rem; color:#8892b0; text-align:center; border-top:1px solid rgba(255,255,255,0.04); padding-top:28px;">
+            <span>Confidential · Internal Report</span>
+        </div>
+    </div>
+
+    <!-- SLIDE 2: OVERVIEW & SUMMARY -->
+    <div class="slide" data-index="1">
+        <h1>Overview &amp; Summary</h1>
+        <table class="data-table">
+            <thead><tr><th>Metric</th><th>Last Report</th><th>Now</th><th>Change</th></tr></thead>
+            <tbody>
+                <tr><td>YouTube Subscribers</td><td>295</td><td>296</td><td class="change-pos">+1</td></tr>
+                <tr><td>TikTok Followers</td><td>568</td><td>569</td><td class="change-pos">+3 (net, 28 days)</td></tr>
+                <tr><td>Instagram Followers</td><td>18</td><td>18</td><td class="change-flat">No change</td></tr>
+                <tr><td>TikTok Post Views</td><td>2.1K</td><td>2.9K</td><td class="change-pos">+51.4% +346.7%</td></tr>
+            </tbody>
+        </table>
+        <div style="margin-top:18px; color:#a8b2d1; font-size:0.95rem; line-height:1.6;">
+            TikTok is responding clearly to the changes we made.  YouTube's watch time is climbing.  Instagram is still the platform that needs the most help converting reach into followers.
+        </div>
+    </div>
+
+    <!-- SLIDE 3: YOUTUBE -->
+    <div class="slide" data-index="2">
+        <h1>YouTube — What Changed</h1>
+        <table class="data-table">
+            <thead><tr><th>Metric</th><th>Last Report</th><th>Change</th></tr></thead>
+            <tbody>
+                <tr><td>Views</td><td>666 (28 days)</td><td class="change-pos">+61% vs. same comparable window</td></tr>
+                <tr><td>Watch Time</td><td>7.1 hrs</td><td class="change-pos">+82% vs. same comparable window</td></tr>
+                <tr><td>Subscribers View Split</td><td>295 · 84.6% Shorts-heavy</td><td class="change-pos">More balanced</td></tr>
+            </tbody>
+        </table>
+        <div style="margin-top:18px; color:#a8b2d1; font-size:0.95rem; line-height:1.6;">
+            Watch time and views are both up significantly versus the equivalent prior period. Viewers are also spending more time on full videos, not just Shorts, which is a good sign of deeper engagement. Subscriber growth is still nearly flat, so people are watching more, just not yet converting into follows.
+        </div>
+    </div>
+
+    <!-- SLIDE 4: TIKTOK -->
+    <div class="slide" data-index="3">
+        <h1>TikTok — What Changed</h1>
+        <table class="data-table">
+            <thead><tr><th>Metric</th><th>Last Report</th><th>Now</th><th>Change</th></tr></thead>
+            <tbody>
+                <tr><td>Followers</td><td>568</td><td>569</td><td class="change-pos">+3 net</td></tr>
+                <tr><td>Post Views</td><td>2.1K</td><td>2.9K</td><td class="change-pos">+51.4%</td></tr>
+                <tr><td>Profile Views</td><td>3</td><td>15</td><td class="change-pos">+150% +346.7%</td></tr>
+                <tr><td>New Viewers</td><td>1.4K</td><td>2.1K</td><td class="change-pos">+42.4%</td></tr>
+            </tbody>
+        </table>
+        <div style="margin-top:18px; color:#a8b2d1; font-size:0.95rem; line-height:1.6;">
+            This is the standout platform this cycle. Every engagement metric jumped significantly, especially profile views and likes. This is strong evidence that the changes are working.
+        </div>
+    </div>
+
+    <!-- SLIDE 5: INSTAGRAM -->
+    <div class="slide" data-index="4">
+        <h1>Instagram — What Changed</h1>
+        <table class="data-table">
+            <thead><tr><th>Metric</th><th>Last Report</th><th>Now</th><th>Change</th></tr></thead>
+            <tbody>
+                <tr><td>Views</td><td>1,483 (30 days)</td><td>734 (14 days)</td><td class="change-flat">Roughly flat, per day</td></tr>
+                <tr><td>Followers</td><td>51 (30 days)</td><td>18</td><td class="change-flat">No change</td></tr>
+                <tr><td>Profile Visits</td><td>—</td><td>12 (14 days)</td><td class="change-neg">Slightly down, per day</td></tr>
+                <tr><td>Views From Non-Followers</td><td>87.9%</td><td>—</td><td class="change-flat">Reach is mostly new people</td></tr>
+            </tbody>
+        </table>
+        <div style="margin-top:18px; color:#a8b2d1; font-size:0.95rem; line-height:1.6;">
+            Instagram remains the platform most overdue for support. Reach is genuinely going to new people (87.9% non- followers), but followers haven't moved at all. This is exactly where the Highlights setup should make the biggest difference next.
+        </div>
+        <div style="margin-top:12px; background:rgba(255,107,107,0.08); padding:14px 18px; border-radius:12px; border-left:3px solid #ff6b6b; font-size:0.9rem; color:#ff8a8a;">
+            Note: Instagram's Trial Reels feature requires a minimum of 1,000 followers on a public Creator/Business account to unlock. At 18 followers, this feature isn't available on the account yet.
+        </div>
+    </div>
+
+    <!-- SLIDE 6: RECOMMENDATIONS -->
+    <div class="slide" data-index="5">
+        <h1>Key Recommendations</h1>
+        <ul class="bullet-list">
+            <li><strong>1. Prioritize Instagram Highlights</strong> — Instagram is the one platform not converting reach into followers.</li>
+            <li><strong>3. Add a clear subscribe CTA on all videos</strong> — Watch time and views are climbing, but subscribers are still flat, worth explicitly asking viewers to subscribe/follow.</li>
+            <li><strong>4. Apply the intro format to all script segments</strong> — Every reel should stand on its own with a hook + credential intro, not just the ones already updated.</li>
+            <li><strong>5. Fix caption design consistency</strong> — Standardize visual placement and styling across videos to maintain a clean, branded appearance.</li>
+        </ul>
+        <div class="highlight-box">
+            <strong>Here's the exact setup to apply across every video going forward:</strong>
+        </div>
+        <div class="caption-template">
+            • Position: bottom third of the frame, about 15-20% up from the bottom edge<br />
+            • Style: bold sans-serif, white text, with either a black outline or a semi-transparent background box for readability<br />
+            • Pacing: one short phrase at a time (5-7 words max), synced to speech, not full sentences at once<br />
+            • <span>Keep it identical every video: same font, size, color, and position, so the channel feels consistent</span>
+        </div>
+    </div>
+
+    <!-- SLIDE 7: GOALS -->
+    <div class="slide" data-index="6">
+        <h1>Goals &amp; Priorities</h1>
+        <ul class="bullet-list">
+            <li><strong>1. Increase profile visits across all 3 platforms</strong><br />a. Through Highlights, Story reshares, and niche engagement, the goal is more people actually clicking into the profile, not just watching a clip.</li>
+            <li><strong>2. Grow followers steadily, especially on Instagram</strong><br />a. Working toward the 1,000-follower mark on Instagram specifically, since it also unlocks Trial Reels down the line.</li>
+            <li><strong>3. Build visibility through consistent, small-scale engagement</strong><br />a. Niche commenting, resharing, and Highlights lay the groundwork for stronger growth over time.</li>
+        </ul>
+        <div style="margin-top:18px; background:rgba(212,175,55,0.05); padding:16px 20px; border-radius:12px; border:1px solid rgba(212,175,55,0.12); color:#a8b2d1; font-size:0.95rem;">
+            Once visibility and follower growth are further along, we can shift focus toward workshop/assessment conversions, that's a next- phase goal, not this one.
+        </div>
+    </div>
+
+    <!-- SLIDE 8: ALYZZA'S SCOPE -->
+    <div class="slide" data-index="7">
+        <h1>Alyzza Will Handle</h1>
+        <ul class="bullet-list">
+            <li>Pre/post-posting engagement on priority days</li>
+            <li>Set up Instagram Highlights set up (About You, Services, Workshop/FAQ) once reels are sent</li>
+            <li>Reshare new posts to Instagram and TikTok Stories</li>
+            <li>Niche engagement (liking/commenting on related content) to build visibility</li>
+            <li>Monitor caption/thumbnail consistency and flag fixes</li>
+            <li>Track what's working across platforms and adjust strategy monthly</li>
+            <li>Biweekly analytics review and report</li>
+        </ul>
+    </div>
+
+    <!-- SLIDE 9: WHAT I'LL NEED FROM YOU -->
+    <div class="slide" data-index="8">
+        <h1>What I'll Need From You</h1>
+        <table class="data-table">
+            <thead><tr><th>Item</th><th>What's Needed</th></tr></thead>
+            <tbody>
+                <tr><td>Highlight reels</td><td>ETA on the 3 reels (About You, Services, Workshop/FAQ)</td></tr>
+                <tr><td>Closed Caption template</td><td>Confirmation on the caption placement/design template</td></tr>
+                <tr><td>Carousel</td><td>Confirmation we are integrating this form of content</td></tr>
+                <tr><td>Script intro format</td><td>Confirmation this is being applied to upcoming scripts going forward</td></tr>
+                <tr><td>Subscribe/Follow CTA</td><td>OK to add on-screen subscribe/follow prompt to upcoming videos</td></tr>
+                <tr><td>Posting schedule</td><td>Flag any changes to the 5x/week schedule or platform access</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- SLIDE 10: THANK YOU -->
+    <div class="slide" data-index="9">
+        <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:320px; text-align:center;">
+            <span class="thankyou-icon">🙏</span>
+            <h1 style="font-size:2.8rem; margin-bottom:4px;">Thank You</h1>
+            <div class="thankyou-divider"></div>
+            <p class="thankyou-sub">
+                I appreciate your time and collaboration.<br />
+                Looking forward to executing these strategies together.<br /><br />
+                <strong>— Alyzza</strong>
+            </p>
+            <div style="margin-top:24px; opacity:0.3; font-size:0.75rem; color:#8892b0; letter-spacing:1px;">
+                TheBlueprintCouch · Social Media Report
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── NAVIGATION ─── -->
+    <div class="nav-row">
+        <div class="dots" id="dotsContainer"></div>
+        <div class="nav-buttons">
+            <button class="btn-nav" id="prevBtn" disabled>← Back</button>
+            <button class="btn-nav" id="nextBtn">Next →</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    (function() {
+        const slides = document.querySelectorAll('.slide');
+        const total = slides.length;
+        let current = 0;
+
+        const counter = document.getElementById('slideCounter');
+        const dotsContainer = document.getElementById('dotsContainer');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        // Build dots
+        for (let i = 0; i < total; i++) {
+            const dot = document.createElement('button');
+            dot.className = 'dot' + (i === 0 ? ' active' : '');
+            dot.dataset.index = i;
+            dot.addEventListener('click', () => goTo(i));
+            dotsContainer.appendChild(dot);
+        }
+
+        const dots = dotsContainer.querySelectorAll('.dot');
+
+        function goTo(index) {
+            if (index < 0 || index >= total) return;
+            slides.forEach((s, i) => {
+                s.classList.toggle('active', i === index);
+            });
+            dots.forEach((d, i) => {
+                d.classList.toggle('active', i === index);
+            });
+            current = index;
+            counter.textContent = (index + 1) + ' / ' + total;
+            prevBtn.disabled = (index === 0);
+            nextBtn.disabled = (index === total - 1);
+        }
+
+        function next() {
+            if (current < total - 1) goTo(current + 1);
+        }
+
+        function prev() {
+            if (current > 0) goTo(current - 1);
+        }
+
+        prevBtn.addEventListener('click', prev);
+        nextBtn.addEventListener('click', next);
+
+        // Keyboard support
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next();
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') prev();
+        });
+
+        // Init
+        goTo(0);
+    })();
+</script>
+
+</body>
+</html>
